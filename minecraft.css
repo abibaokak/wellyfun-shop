@@ -1,0 +1,546 @@
+@import url("styles.css");
+
+/* =========================================================
+   Dark Minecraft supplement for the classic dark theme
+   ========================================================= */
+
+:root {
+    --orange: #6abe30;
+    --orange-2: #4f9e1f;
+    --blue: #4aedd9;
+    --cyan: #8ff7ff;
+    --green: #8dff9e;
+    --mc-grass: #6abe30;
+    --mc-grass-dark: #4f9e1f;
+    --mc-dirt: #8b5a2b;
+    --mc-diamond: #4aedd9;
+    --mc-gold: #f5c542;
+    --mc-redstone: #ff4b3e;
+    --mc-netherite: #5b4a5e;
+    --mc-night: #05070b;
+    --font-pixel: "Silkscreen", "Cascadia Code", monospace;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(circle at 50% 22%, black, transparent 82%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ---------- Header ---------- */
+
+.brand-mark {
+    background: linear-gradient(180deg, var(--mc-grass) 0 32%, #4e8f21 32% 40%, var(--mc-dirt) 40% 100%);
+    border: 2px solid var(--mc-night);
+    border-radius: 8px;
+    color: #fff;
+    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.5);
+    box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.18),
+        inset -3px -3px 0 rgba(0, 0, 0, 0.3),
+        0 4px 0 var(--mc-night);
+}
+
+.brand-name { letter-spacing: 0.03em; }
+
+.nav-link {
+    border: 1px solid transparent;
+    border-radius: 6px;
+}
+
+.nav-link.active {
+    color: var(--text);
+    background: linear-gradient(180deg, rgba(106, 190, 48, 0.24), rgba(74, 237, 217, 0.08));
+    border-color: rgba(106, 190, 48, 0.42);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.nav-link.active::after { display: none; }
+
+.discord-link {
+    border-color: rgba(106, 190, 48, 0.45);
+    border-radius: 6px;
+    background: rgba(106, 190, 48, 0.08);
+}
+
+.discord-link:hover { border-color: var(--mc-grass); background: rgba(106, 190, 48, 0.16); }
+
+/* ---------- Hero ---------- */
+
+.hero-visual::before,
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    border: 2px solid var(--mc-night);
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.hero-visual::before {
+    width: 92px;
+    height: 92px;
+    left: 1%;
+    top: 5%;
+    transform: rotate(-8deg);
+    background:
+        linear-gradient(180deg, #83df53 0 28%, #69c23b 28% 38%, #9c6b3f 38% 100%);
+    box-shadow:
+        inset 4px 4px 0 rgba(255, 255, 255, 0.18),
+        inset -4px -4px 0 rgba(0, 0, 0, 0.28),
+        8px 8px 0 rgba(0, 0, 0, 0.32);
+}
+
+.hero-visual::after {
+    width: 58px;
+    height: 58px;
+    right: 3%;
+    bottom: 11%;
+    transform: rotate(11deg);
+    background:
+        linear-gradient(135deg, #8ff7ff 0 35%, #4aedd9 35% 100%);
+    box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.25),
+        inset -3px -3px 0 rgba(0, 0, 0, 0.25),
+        6px 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+.hero-card { z-index: 1; }
+
+.hero-card-front,
+.hero-card-back,
+.rank-card,
+.product-card,
+.info-card,
+.wiki-article,
+.event-card,
+.event-step,
+.case-card,
+.help-cta,
+.rule,
+.about-badge,
+.feature,
+.modal-card {
+    border-radius: 10px;
+    border-color: rgba(255, 255, 255, 0.10);
+    box-shadow:
+        0 6px 0 rgba(0, 0, 0, 0.32),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.hero-card-front {
+    box-shadow:
+        0 8px 0 rgba(0, 0, 0, 0.38),
+        0 0 0 1px rgba(106, 190, 48, 0.18),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.hero-card-back {
+    background: linear-gradient(160deg, rgba(106, 190, 48, 0.22), rgba(74, 237, 217, 0.08));
+}
+
+.hc-chip {
+    border-radius: 4px;
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    letter-spacing: 0;
+    border-color: rgba(106, 190, 48, 0.4);
+    background: rgba(106, 190, 48, 0.12);
+    color: #c9f7a6;
+}
+
+.hc-price { border-radius: 4px; }
+
+.hc-name {
+    background: linear-gradient(100deg, #b6ff70 0%, #6abe30 35%, #4aedd9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hc-rank { color: rgba(74, 237, 217, 0.4); }
+.hc-price { color: #c9f7a6; border-color: rgba(106, 190, 48, 0.42); }
+.rank-price { color: #eaffdf; }
+
+/* ---------- Buttons / slots ---------- */
+
+.btn,
+.buy-btn,
+.shop-tab,
+.duration-btn,
+.quick-tokens button,
+.case-buy,
+.checkout-submit {
+    border-radius: 7px;
+    box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.22),
+        inset -2px -2px 0 rgba(0, 0, 0, 0.34),
+        0 4px 0 var(--mc-night);
+}
+
+.btn:hover,
+.buy-btn:hover,
+.case-buy:hover,
+.quick-tokens button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.24),
+        inset -2px -2px 0 rgba(0, 0, 0, 0.32),
+        0 6px 0 var(--mc-night);
+}
+
+.btn:active,
+.buy-btn:active,
+.case-buy:active,
+.quick-tokens button:active {
+    transform: translateY(2px);
+    box-shadow:
+        inset 2px 2px 0 rgba(0, 0, 0, 0.25),
+        inset -2px -2px 0 rgba(255, 255, 255, 0.08),
+        0 1px 0 var(--mc-night);
+}
+
+.btn-primary {
+    background: linear-gradient(180deg, #85dc52 0%, var(--mc-grass) 55%, var(--mc-grass-dark) 100%);
+    color: #061006;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-ghost {
+    background: linear-gradient(180deg, rgba(74, 237, 217, 0.12), rgba(74, 237, 217, 0.04));
+    border-color: rgba(74, 237, 217, 0.35);
+}
+
+.shop-tab {
+    border-radius: 6px;
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    letter-spacing: 0;
+}
+
+.shop-tab.active {
+    background: linear-gradient(180deg, rgba(106, 190, 48, 0.45), rgba(74, 237, 217, 0.12));
+    box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.12),
+        inset -2px -2px 0 rgba(0, 0, 0, 0.28);
+}
+
+.shop-tabs {
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.duration-switch {
+    border-radius: 6px;
+    padding: 3px;
+}
+
+.duration-btn {
+    border-radius: 4px;
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    letter-spacing: 0;
+}
+
+.duration-btn.active {
+    box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.18),
+        inset -2px -2px 0 rgba(0, 0, 0, 0.26);
+}
+
+/* ---------- Rank cards ---------- */
+
+.rank-card::before {
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0 10px,
+        color-mix(in srgb, var(--accent) 72%, #05070b) 10px 20px
+    );
+}
+
+.rank-badge {
+    border-radius: 7px;
+    box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.18),
+        inset -3px -3px 0 rgba(0, 0, 0, 0.3),
+        0 4px 0 var(--mc-night);
+    font-family: var(--font-pixel);
+    font-size: 11px;
+}
+
+.chip {
+    border-radius: 3px;
+    font-family: var(--font-pixel);
+    font-size: 7px;
+    letter-spacing: 0;
+    padding: 4px 7px;
+}
+
+.rank-perks li::before {
+    border-radius: 2px;
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.rank-price-row { margin-top: 2px; }
+
+/* ---------- Products / tokens ---------- */
+
+.product-icon,
+.case-icon {
+    border-radius: 6px;
+    box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.18),
+        inset -3px -3px 0 rgba(0, 0, 0, 0.28);
+}
+
+.token-card {
+    border-radius: 10px;
+    border-color: rgba(106, 190, 48, 0.3);
+}
+
+.token-range {
+    border-radius: 3px;
+    height: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #05070b;
+}
+
+.token-range::-webkit-slider-thumb {
+    border-radius: 3px;
+    background: var(--mc-grass);
+    border: 2px solid #05070b;
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.22), 0 2px 0 #05070b;
+}
+
+.token-range::-moz-range-thumb {
+    border-radius: 3px;
+    background: var(--mc-grass);
+}
+
+.quick-tokens button {
+    border-radius: 5px;
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    letter-spacing: 0;
+}
+
+/* ---------- Wiki / events / cases ---------- */
+
+.wiki-side {
+    border-radius: 10px;
+}
+
+.wiki-nav-btn {
+    border-radius: 5px;
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    letter-spacing: 0;
+}
+
+.wiki-nav-btn.active {
+    background: linear-gradient(180deg, rgba(106, 190, 48, 0.25), rgba(74, 237, 217, 0.08));
+    box-shadow: inset 0 0 0 1px rgba(106, 190, 48, 0.3);
+}
+
+.wiki-icon,
+.info-icon,
+.event-step > span,
+.rule > span {
+    border-radius: 6px;
+    background: linear-gradient(180deg, rgba(106, 190, 48, 0.3), rgba(74, 237, 217, 0.08));
+    border-color: rgba(106, 190, 48, 0.35);
+    color: #c9f7a6;
+}
+
+.cmd {
+    border-radius: 3px;
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    letter-spacing: 0;
+}
+
+.case-label,
+.event-tag {
+    border-radius: 3px;
+    font-family: var(--font-pixel);
+    font-size: 7px;
+    letter-spacing: 0;
+}
+
+.case-card.featured {
+    box-shadow:
+        0 0 0 1px rgba(245, 197, 66, 0.3),
+        0 6px 0 rgba(0, 0, 0, 0.32);
+}
+
+/* ---------- Inputs / modal ---------- */
+
+.field input,
+.field select,
+.token-amount-row input {
+    border-radius: 5px;
+    box-shadow:
+        inset 2px 2px 0 rgba(0, 0, 0, 0.32),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.field input:focus,
+.field select:focus,
+.token-amount-row input:focus {
+    border-color: rgba(106, 190, 48, 0.55);
+    box-shadow:
+        inset 2px 2px 0 rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(106, 190, 48, 0.25);
+}
+
+.checkbox input { accent-color: var(--mc-grass); }
+
+.modal-card.checkout {
+    border-color: rgba(106, 190, 48, 0.25);
+}
+
+.checkout-side {
+    background:
+        radial-gradient(300px 220px at 0% 0%, rgba(106, 190, 48, 0.16), transparent 70%),
+        rgba(6, 10, 16, 0.9);
+}
+
+.co-badge {
+    border-radius: 7px;
+    box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.18),
+        inset -3px -3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.checkout-success .success-icon {
+    border-radius: 8px;
+    box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.2),
+        inset -3px -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.success-details > div { border-radius: 6px; }
+
+/* ---------- Small typography ---------- */
+
+.eyebrow,
+.modal-eyebrow,
+.co-mode,
+.success-details span,
+.case-foot > span,
+.wiki-article-head p,
+.rank-tags .chip {
+    font-family: var(--font-pixel);
+    letter-spacing: 0;
+}
+
+.eyebrow { font-size: 8px; }
+.modal-eyebrow { font-size: 8px; }
+.co-mode { font-size: 7px; }
+
+/* Keep the original dark gradients; just shift the aura to grass/diamond. */
+body {
+    background:
+        radial-gradient(900px 600px at 8% -10%, rgba(106, 190, 48, 0.12), transparent 60%),
+        radial-gradient(900px 700px at 92% 4%, rgba(74, 237, 217, 0.10), transparent 62%),
+        radial-gradient(800px 600px at 50% 110%, rgba(143, 247, 255, 0.06), transparent 60%),
+        var(--bg);
+}
+
+@media (max-width: 1100px) {
+    .nav-link { font-size: 12px; }
+}
+
+/* =========================================================
+   Banner + rank artwork
+   ========================================================= */
+
+#page-shop > .hero { display: none; }
+
+.store-banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 2px solid rgba(106, 190, 48, 0.35);
+    background: #05070b;
+}
+
+.store-banner img {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 38vw, 520px);
+    object-fit: cover;
+    object-position: center 46%;
+}
+
+.store-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 7, 11, 0) 55%, rgba(5, 7, 11, 0.72) 100%);
+    pointer-events: none;
+}
+
+.rank-art {
+    position: relative;
+    margin: -24px -24px 16px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 2px solid rgba(106, 190, 48, 0.28);
+    background: #080d09;
+}
+
+.rank-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #080d09;
+}
+
+.rank-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 7, 11, 0) 60%, rgba(5, 7, 11, 0.35) 100%);
+    pointer-events: none;
+}
+
+.rank-art.placeholder {
+    display: grid;
+    place-items: center;
+    gap: 3px;
+    background:
+        linear-gradient(135deg, rgba(106, 190, 48, 0.14), rgba(74, 237, 217, 0.05)),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 10px, transparent 10px 20px),
+        #080d09;
+}
+
+.rank-art.placeholder strong {
+    font-family: var(--font-pixel);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: #c9f7a6;
+}
+
+.rank-art.placeholder span {
+    font-family: var(--font-pixel);
+    font-size: 7px;
+    color: var(--muted-2);
+    letter-spacing: 0.12em;
+}
+
+@media (max-width: 760px) {
+    .store-banner img { height: 210px; object-position: center 46%; }
+    .rank-art { margin: -24px -24px 14px; }
+}
+

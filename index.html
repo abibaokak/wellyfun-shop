@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellyFun — Донат-магазин</title>
+    <meta name="description" content="Донат-магазин сервера WellyFun: привилегии для Анархии и SMP.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="minecraft.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="#" data-page="shop">
+            <span class="brand-mark">W</span>
+            <span class="brand-name">WELLY<span>FUN</span></span>
+        </a>
+
+        <nav class="nav" id="nav">
+            <button class="nav-link active" data-page="shop">Магазин</button>
+            <button class="nav-link" data-page="wiki">Wiki</button>
+            <button class="nav-link" data-page="events">Ивенты</button>
+            <button class="nav-link" data-page="cases">Кейсы</button>
+            <button class="nav-link" data-page="help">Помощь</button>
+            <button class="nav-link" data-page="rules">Правила</button>
+            <button class="nav-link" data-page="about">О нас</button>
+        </nav>
+
+        <div class="header-actions">
+            <a class="discord-link" href="https://discord.gg/wellyfun" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.3.5a18.3 18.3 0 0 1 4.3 1.4 15.3 15.3 0 0 0-13 0A18.3 18.3 0 0 1 10.7 3.5L10.4 3a19.8 19.8 0 0 0-4.9 1.4C2.6 8.8 1.8 13 2.2 17.1A19.9 19.9 0 0 0 8.3 20l.7-1.1a12.7 12.7 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.7 12.7 0 0 1-2 1l.7 1.1a19.9 19.9 0 0 0 6.1-2.9c.5-4.8-.6-9-3.5-12.7ZM8.7 14.6c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm6.6 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+                Discord
+            </a>
+            <button class="burger" id="burger" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- ================= МАГАЗИН ================= -->
+    <section class="page active" id="page-shop">
+        <section class="store-banner">
+            <img src="banner.png" alt="WellyFun — донат-магазин">
+        </section>
+
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <div class="eyebrow"><span class="pulse"></span> ДОНАТ-МАГАЗИН</div>
+                    <h1>Твой ранг.<br><span class="grad-text">Твои правила.</span></h1>
+                    <p class="hero-lead">
+                        Привилегии для Анархии и SMP. Выдача автоматическая,
+                        поддержка — в Discord. Выбери режим и забери свой ранг.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" data-scroll="shop-cards">Выбрать ранг</button>
+                        <a class="btn btn-ghost" href="https://discord.gg/wellyfun" target="_blank" rel="noopener">Задать вопрос</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat"><b>2</b><span>режима</span></div>
+                        <div class="stat"><b>12</b><span>рангов</span></div>
+                        <div class="stat"><b>1–5 мин</b><span>выдача</span></div>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-card hero-card-back"></div>
+                    <div class="hero-card hero-card-front">
+                        <div class="hc-top">
+                            <span class="hc-chip">ANARCHY</span>
+                            <span class="hc-rank">VI</span>
+                        </div>
+                        <div class="hc-name">АНАРХ</div>
+                        <div class="hc-line"></div>
+                        <div class="hc-perk">Абсолютная власть</div>
+                        <div class="hc-perk">Легендарный префикс</div>
+                        <div class="hc-perk">Все возможности</div>
+                        <div class="hc-price">от 699 ₽</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="shop" id="shop-cards">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow"><span class="pulse"></span> ПРИВИЛЕГИИ</div>
+                        <h2>Выбери свой ранг</h2>
+                    </div>
+                    <p class="section-note">Нажми «Купить», чтобы посмотреть, как будет выглядеть оплата. Пока это макет.</p>
+                </div>
+
+                <div class="shop-tabs" role="tablist">
+                    <button class="shop-tab active" data-mode="anarchy" role="tab">
+                        <span class="tab-dot"></span> Анархия
+                    </button>
+                    <button class="shop-tab" data-mode="smp" role="tab">
+                        <span class="tab-dot"></span> SMP
+                    </button>
+                </div>
+
+                <div class="cards" id="cards-anarchy"></div>
+
+                <div class="anarchy-extra" id="anarchy-extra">
+                    <div class="extra-head">
+                        <div>
+                            <div class="eyebrow"><span class="pulse"></span> ДОПОЛНИТЕЛЬНО</div>
+                            <h3>Товары и валюта</h3>
+                        </div>
+                        <p>Быстрые покупки для Анархии. Без выбора срока — разовые товары.</p>
+                    </div>
+
+                    <div class="product-grid" id="product-grid"></div>
+
+                    <div class="token-card">
+                        <div class="token-copy">
+                            <span class="token-eyebrow">ЖЕТОНЫ</span>
+                            <h3>Купить жетоны</h3>
+                            <p>5000 жетонов = 200 ₽. От 1 до 1 000 000 жетонов — ползунком или вручную.</p>
+                        </div>
+                        <div class="token-controls">
+                            <div class="token-amount-row">
+                                <input id="token-amount" type="number" min="1" max="1000000" value="5000" inputmode="numeric">
+                                <span>жетонов</span>
+                                <b id="token-price">200 ₽</b>
+                            </div>
+                            <input id="token-range" class="token-range" type="range" min="1" max="1000000" value="5000" step="1">
+                            <div class="quick-tokens">
+                                <button type="button" data-tokens="1000">1 000</button>
+                                <button type="button" data-tokens="10000">10 000</button>
+                                <button type="button" data-tokens="100000">100 000</button>
+                                <button type="button" data-tokens="1000000">1 000 000</button>
+                            </div>
+                            <button class="buy-btn token-buy" id="token-buy" type="button">Купить жетоны</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cards hidden" id="cards-smp"></div>
+
+                <div class="shop-footnote">
+                    <span class="dot"></span>
+                    Цены и состав привилегий на макете — примерные. Финальные значения согласуем перед запуском оплаты.
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ================= WIKI ================= -->
+    <section class="page" id="page-wiki">
+        <div class="container page-inner">
+            <div class="page-head wiki-head">
+                <div>
+                    <div class="eyebrow"><span class="pulse"></span> БАЗА ЗНАНИЙ</div>
+                    <h1>Wiki</h1>
+                    <p>Команды, механики и ответы на частые вопросы — коротко и по делу.</p>
+                </div>
+                <div class="wiki-search">
+                    <span>⌕</span>
+                    <input id="wiki-search" type="search" placeholder="Поиск по Wiki..." autocomplete="off">
+                </div>
+            </div>
+
+            <div class="wiki-layout">
+                <aside class="wiki-side">
+                    <div class="wiki-side-title">Разделы</div>
+                    <button class="wiki-nav-btn active" data-wiki-target="wiki-start">Первый вход</button>
+                    <button class="wiki-nav-btn" data-wiki-target="wiki-economy">Экономика</button>
+                    <button class="wiki-nav-btn" data-wiki-target="wiki-privates">Приваты</button>
+                    <button class="wiki-nav-btn" data-wiki-target="wiki-clans">Кланы</button>
+                    <button class="wiki-nav-btn" data-wiki-target="wiki-events">Ивенты</button>
+                    <button class="wiki-nav-btn" data-wiki-target="wiki-mines">Шахты</button>
+                    <button class="wiki-nav-btn" data-wiki-target="wiki-cases">Кейсы</button>
+                    <button class="wiki-nav-btn" data-wiki-target="wiki-donate">Донат</button>
+                </aside>
+
+                <div class="wiki-content" id="wiki-content">
+                    <article class="wiki-article" id="wiki-start">
+                        <div class="wiki-article-head">
+                            <div class="wiki-icon">01</div>
+                            <div><h2>Первый вход</h2><p>Что сделать в первые минуты на сервере.</p></div>
+                        </div>
+                        <p>Заходи на сервер и открывай главное меню — там магазин, кейсы, кланы, ивенты и остальные разделы. Если потерялся, используй спавн или случайную телепортацию.</p>
+                        <div class="cmd-grid">
+                            <div><span class="cmd">/menu</span><small>главное меню</small></div>
+                            <div><span class="cmd">/shop</span><small>донат-магазин</small></div>
+                            <div><span class="cmd">/rtp</span><small>случайная телепортация</small></div>
+                            <div><span class="cmd">/spawn</span><small>вернуться на спавн</small></div>
+                        </div>
+                        <div class="wiki-note">Если возникли вопросы — Discord сервера всегда открыт.</div>
+                    </article>
+
+                    <article class="wiki-article" id="wiki-economy">
+                        <div class="wiki-article-head">
+                            <div class="wiki-icon">02</div>
+                            <div><h2>Экономика</h2><p>Монеты, жетоны и способы заработка.</p></div>
+                        </div>
+                        <p>Монеты нужны для торговли и покупок, жетоны — для донат-магазина. Ресурсы можно продавать автоскупщику, а ежедневный вход даёт дополнительные награды.</p>
+                        <div class="cmd-grid">
+                            <div><span class="cmd">/buyer</span><small>автоскупщик</small></div>
+                            <div><span class="cmd">/daily</span><small>ежедневная награда</small></div>
+                            <div><span class="cmd">/topmoney</span><small>топ по деньгам</small></div>
+                            <div><span class="cmd">/toptokens</span><small>топ по жетонам</small></div>
+                        </div>
+                    </article>
+
+                    <article class="wiki-article" id="wiki-privates">
+                        <div class="wiki-article-head">
+                            <div class="wiki-icon">03</div>
+                            <div><h2>Приваты</h2><p>Как защитить дом и сундуки.</p></div>
+                        </div>
+                        <p>Приват защищает территорию от чужих игроков. Ломать блоки и забирать вещи из сундуков может только владелец. Участники привата не могут ломать блоки и трогать якорь.</p>
+                        <div class="cmd-grid">
+                            <div><span class="cmd">/privat</span><small>создать приват</small></div>
+                            <div><span class="cmd">/privat help</span><small>все команды</small></div>
+                            <div><span class="cmd">/private</span><small>алиас команды</small></div>
+                            <div><span class="cmd">/priv</span><small>короткий алиас</small></div>
+                        </div>
+                    </article>
+
+                    <article class="wiki-article" id="wiki-clans">
+                        <div class="wiki-article-head">
+                            <div class="wiki-icon">04</div>
+                            <div><h2>Кланы</h2><p>Создание клана, дом и развитие.</p></div>
+                        </div>
+                        <p>Клан объединяет игроков, даёт общий дом и помогает в войнах. Создание клана стоит 10 000 000 монет. Внутри меню — участники, дом и настройки.</p>
+                        <div class="cmd-grid">
+                            <div><span class="cmd">/clan</span><small>меню клана</small></div>
+                            <div><span class="cmd">/clan create</span><small>создать клан</small></div>
+                            <div><span class="cmd">/clanhome</span><small>дом клана</small></div>
+                            <div><span class="cmd">/clansethome</span><small>поставить дом</small></div>
+                        </div>
+                    </article>
+
+                    <article class="wiki-article" id="wiki-events">
+                        <div class="wiki-article-head">
+                            <div class="wiki-icon">05</div>
+                            <div><h2>Ивенты</h2><p>Каждый час, с голосованием и лутом.</p></div>
+                        </div>
+                        <p>Ивенты запускаются автоматически каждый час. Игроки голосуют за один из трёх вариантов. После объявления координат сундук появляется, но остаётся закрытым ещё 3 минуты — над ним висит отсчёт. Ломать блоки ивента нельзя.</p>
+                        <div class="cmd-grid">
+                            <div><span class="cmd">/vote</span><small>меню голосования</small></div>
+                            <div><span class="cmd">/vote 1</span><small>голос за вариант</small></div>
+                            <div><span class="cmd">/wellyevents instant</span><small>мгновенный запуск (админ)</small></div>
+                            <div><span class="cmd">/wellyevents stop</span><small>остановить ивент (админ)</small></div>
+                        </div>
+                    </article>
+
+                    <article class="wiki-article" id="wiki-mines">
+                        <div class="wiki-article-head">
+                            <div class="wiki-icon">06</div>
+                            <div><h2>Шахты</h2><p>Личный прогресс добычи и награды.</p></div>
+                        </div>
+                        <p>Каждый добытый блок в шахтах идёт в личный прогресс. За рубежи 100 / 500 / 1 000 / 5 000 / 10 000 / 25 000 / 50 000 блоков выдаются монеты. Прогресс смотри у NPC-смотрителя или командой.</p>
+                        <div class="cmd-grid">
+                            <div><span class="cmd">/mineprogress</span><small>личный прогресс</small></div>
+                            <div><span class="cmd">/buyer</span><small>продать ресурсы</small></div>
+                        </div>
+                    </article>
+
+                    <article class="wiki-article" id="wiki-cases">
+                        <div class="wiki-article-head">
+                            <div class="wiki-icon">07</div>
+                            <div><h2>Кейсы</h2><p>Бесплатные и донат-кейсы.</p></div>
+                        </div>
+                        <p>Фри-кейс доступен раз в вайп. Донат-кейсы покупаются в магазине или выдаются за активности. Ресурсный кейс даёт блоки и еду, кейс с жетонами — валюту для магазина.</p>
+                        <div class="cmd-grid">
+                            <div><span class="cmd">/freecase</span><small>бесплатный кейс</small></div>
+                            <div><span class="cmd">/shop</span><small>донат-кейсы</small></div>
+                            <div><span class="cmd">/menu</span><small>все разделы</small></div>
+                        </div>
+                    </article>
+
+                    <article class="wiki-article" id="wiki-donate">
+                        <div class="wiki-article-head">
+                            <div class="wiki-icon">08</div>
+                            <div><h2>Донат</h2><p>Ранги, кейсы и жетоны.</p></div>
+                        </div>
+                        <p>В магазине есть ранги для Анархии и SMP на 30 дней, 90 дней или навсегда. Отдельно можно купить донат-кейс, набор жетонов или ресурсов. Жетоны покупаются от 1 до 1 000 000 по курсу 5000 жетонов = 200 ₽.</p>
+                        <div class="cmd-grid">
+                            <div><span class="cmd">/shop</span><small>открыть магазин</small></div>
+                            <div><span class="cmd">/menu</span><small>меню сервера</small></div>
+                        </div>
+                        <button class="btn btn-primary wiki-shop-btn" data-page="shop">Перейти в магазин</button>
+                    </article>
+                </div>
+            </div>
+
+            <div class="wiki-empty" id="wiki-empty" hidden>
+                <div class="wiki-empty-icon">⌕</div>
+                <h3>Ничего не найдено</h3>
+                <p>Попробуй другой запрос: «приват», «клан», «ивент» или «донат».</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ИВЕНТЫ ================= -->
+    <section class="page" id="page-events">
+        <div class="container page-inner">
+            <div class="page-head">
+                <div class="eyebrow"><span class="pulse"></span> АВТОМАТИЧЕСКИЕ СОБЫТИЯ</div>
+                <h1>Ивенты</h1>
+                <p>Каждый час на сервере появляется лут-ивент. Голосуй, ищи координаты и забирай добычу.</p>
+            </div>
+
+            <div class="event-timeline">
+                <div class="event-step"><span>01</span><h3>Голосование</h3><p>Игроки выбирают один из трёх ивентов командой <span class="cmd">/vote</span>.</p></div>
+                <div class="event-step"><span>02</span><h3>Координаты</h3><p>В чате появляются точные координаты и мир. Сундук уже появляется на месте.</p></div>
+                <div class="event-step"><span>03</span><h3>Замок 3:00</h3><p>Сундук закрыт 3 минуты. Над ним висит голограмма с обратным отсчётом.</p></div>
+                <div class="event-step"><span>04</span><h3>Лут</h3><p>После отсчёта сундук открывается. Внутри ресурсы, жетоны и редкие предметы.</p></div>
+            </div>
+
+            <div class="event-grid">
+                <article class="event-card" style="--event:#ff5252"><span class="event-tag">PVP</span><h3>Сундук Ярости</h3><p>Один сундук, три редкости лута и полный PvP.</p></article>
+                <article class="event-card" style="--event:#b388ff"><span class="event-tag">РИСК</span><h3>Шалкер Хаоса</h3><p>50% шанс взрыва при открытии. Внутри — дорогой лут.</p></article>
+                <article class="event-card" style="--event:#a5d6a7"><span class="event-tag">МИРНЫЙ</span><h3>Мирный Дроп</h3><p>PvP отключено в радиусе 20 блоков. Спокойный лут.</p></article>
+                <article class="event-card" style="--event:#ffd54f"><span class="event-tag">РЕСУРСЫ</span><h3>Аирдроп</h3><p>Сундук с обломками незерита и редкими предметами.</p></article>
+                <article class="event-card" style="--event:#80deea"><span class="event-tag">ЛЕГЕНДА</span><h3>Капсула Времени</h3><p>5% шанс на легендарку, книги и зелья.</p></article>
+                <article class="event-card" style="--event:#64b5f6"><span class="event-tag">МОРЕ</span><h3>Бочка Пирата</h3><p>Сокровища морей, трезубец и ресурсы.</p></article>
+                <article class="event-card" style="--event:#d7ccc8"><span class="event-tag">ЕДА</span><h3>Ящик с Припасами</h3><p>Еда, блоки и ресурсы для выживания.</p></article>
+                <article class="event-card" style="--event:#90a4ae"><span class="event-tag">ТЬМА</span><h3>Сундук Мертвеца</h3><p>При открытии даёт слепоту на 3 секунды.</p></article>
+                <article class="event-card" style="--event:#ffb74d"><span class="event-tag">ЛОВУШКА</span><h3>Двойной Сундук</h3><p>Два сундука: один с лутом, второй — ловушка.</p></article>
+                <article class="event-card" style="--event:#81c784"><span class="event-tag">МОБЫ</span><h3>Сундук Охотника</h3><p>При открытии спавнит трёх зомби.</p></article>
+            </div>
+
+            <div class="help-cta">
+                <div><h3>Хочешь свой ивент?</h3><p>Администраторы могут запустить любой ивент мгновенно командой <span class="cmd">/wellyevents instant random</span>.</p></div>
+                <button class="btn btn-primary" data-page="wiki">Открыть Wiki</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= КЕЙСЫ ================= -->
+    <section class="page" id="page-cases">
+        <div class="container page-inner">
+            <div class="page-head">
+                <div class="eyebrow"><span class="pulse"></span> НАГРАДЫ</div>
+                <h1>Кейсы</h1>
+                <p>Бесплатные и донат-кейсы с ресурсами, жетонами и редкими предметами.</p>
+            </div>
+
+            <div class="case-grid">
+                <article class="case-card" style="--case:#7dffb0">
+                    <div class="case-top"><span class="case-icon">▣</span><span class="case-label">РЕСУРСЫ</span></div>
+                    <h3>Ресурсный кейс</h3>
+                    <p>Блоки, еда, инструменты и базовые ресурсы для старта и строительства.</p>
+                    <ul><li>Блоки и еда</li><li>Инструменты</li><li>Ресурсы для крафта</li></ul>
+                    <div class="case-foot"><span>в игре</span><span class="cmd">/shop</span></div>
+                </article>
+
+                <article class="case-card" style="--case:#6ce7ff">
+                    <div class="case-top"><span class="case-icon">✦</span><span class="case-label">ВАЛЮТА</span></div>
+                    <h3>Кейс с жетонами</h3>
+                    <p>Жетоны для донат-магазина: ранги, кейсы и быстрые покупки.</p>
+                    <ul><li>Жетоны PlayerPoints</li><li>Шанс на крупный номинал</li><li>Для донат-магазина</li></ul>
+                    <div class="case-foot"><span>в игре</span><span class="cmd">/shop</span></div>
+                </article>
+
+                <article class="case-card" style="--case:#ffd166">
+                    <div class="case-top"><span class="case-icon">◆</span><span class="case-label">БЕСПЛАТНО</span></div>
+                    <h3>Фри-кейс</h3>
+                    <p>Бесплатный кейс раз в вайп. Забирай награду без оплаты.</p>
+                    <ul><li>1 ключ за вайп</li><li>Ресурсы и жетоны</li><li>Шанс на редкий предмет</li></ul>
+                    <div class="case-foot"><span>бесплатно</span><span class="cmd">/freecase</span></div>
+                </article>
+
+                <article class="case-card featured" style="--case:#ff9d3c">
+                    <div class="case-top"><span class="case-icon">★</span><span class="case-label">ДОНАТ</span></div>
+                    <h3>Донат-кейс</h3>
+                    <p>Кейс с шансом на донат-ранг, жетоны и редкие предметы.</p>
+                    <ul><li>Случайный донат-ранг</li><li>Жетоны и ресурсы</li><li>Шанс на редкий предмет</li></ul>
+                    <div class="case-foot"><span>119 ₽</span><button class="case-buy" data-page="shop">Купить</button></div>
+                </article>
+            </div>
+
+            <div class="help-cta">
+                <div><h3>Не знаешь, что выпадет?</h3><p>Полный список кейсов и наград смотри в Wiki.</p></div>
+                <button class="btn btn-primary" data-page="wiki">Открыть Wiki</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ПОМОЩЬ ================= -->
+    <section class="page" id="page-help">
+        <div class="container page-inner">
+            <div class="page-head">
+                <div class="eyebrow"><span class="pulse"></span> ПОДДЕРЖКА</div>
+                <h1>Помощь</h1>
+                <p>Всё, что нужно знать перед покупкой привилегии.</p>
+            </div>
+
+            <div class="help-grid">
+                <article class="info-card">
+                    <div class="info-icon">01</div>
+                    <h3>Как купить ранг?</h3>
+                    <p>Открой вкладку «Магазин», выбери Анархию или SMP, нажми «Купить» и оплати удобным способом. После оплаты ранг выдаётся на аккаунт автоматически.</p>
+                </article>
+                <article class="info-card">
+                    <div class="info-icon">02</div>
+                    <h3>Когда придёт привилегия?</h3>
+                    <p>Обычно в течение 1–5 минут после оплаты. Если ты не в сети — ранг сохранится и применится при следующем входе.</p>
+                </article>
+                <article class="info-card">
+                    <div class="info-icon">03</div>
+                    <h3>Не пришло после оплаты?</h3>
+                    <p>Перезайди на сервер. Если ранг не появился — напиши в Discord с чеком оплаты и ником. Поддержка разберётся.</p>
+                </article>
+                <article class="info-card">
+                    <div class="info-icon">04</div>
+                    <h3>Можно повысить ранг?</h3>
+                    <p>Да. При покупке нового ранга он заменяет текущий. Стоимость не вычитается — это отдельная покупка.</p>
+                </article>
+                <article class="info-card">
+                    <div class="info-icon">05</div>
+                    <h3>Можно вернуть деньги?</h3>
+                    <p>Цифровые товары возврату не подлежат после выдачи. Если оплата прошла, а ранг не выдан — мы поможем.</p>
+                </article>
+                <article class="info-card">
+                    <div class="info-icon">06</div>
+                    <h3>Где писать?</h3>
+                    <p>Основная поддержка — в Discord-сервере WellyFun. Создай тикет в канале поддержки и приложи чек.</p>
+                </article>
+            </div>
+
+            <div class="help-cta">
+                <div>
+                    <h3>Не нашёл ответ?</h3>
+                    <p>Напиши в Discord — отвечаем быстро.</p>
+                </div>
+                <a class="btn btn-primary" href="https://discord.gg/wellyfun" target="_blank" rel="noopener">Открыть Discord</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ПРАВИЛА ================= -->
+    <section class="page" id="page-rules">
+        <div class="container page-inner">
+            <div class="page-head">
+                <div class="eyebrow"><span class="pulse"></span> ВАЖНО</div>
+                <h1>Правила доната</h1>
+                <p>Коротко и без юридического тумана.</p>
+            </div>
+
+            <div class="rules-list">
+                <div class="rule"><span>01</span><div><h3>Донат — добровольный</h3><p>Покупка привилегии — это поддержка сервера, а не покупка власти над другими игроками.</p></div></div>
+                <div class="rule"><span>02</span><div><h3>Привилегия на аккаунт</h3><p>Ранг выдаётся на твой ник и не передаётся другим игрокам. Смена ника — напиши в поддержку.</p></div></div>
+                <div class="rule"><span>03</span><div><h3>Бан не отменяет донат</h3><p>Если тебя заблокировали за нарушение правил, привилегия и деньги не возвращаются.</p></div></div>
+                <div class="rule"><span>04</span><div><h3>Возвратов нет</h3><p>После выдачи цифрового товара возврат невозможен. Исключение — техническая ошибка, когда оплата прошла, а ранг не выдан.</p></div></div>
+                <div class="rule"><span>05</span><div><h3>Запрещён чарджбек</h3><p>Попытка отменить платёж после получения ранга ведёт к блокировке аккаунта и потере привилегии.</p></div></div>
+                <div class="rule"><span>06</span><div><h3>Состав может меняться</h3><p>Администрация может обновлять perks, цены и состав привилегий. Актуальная информация — на этой странице.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= О НАС ================= -->
+    <section class="page" id="page-about">
+        <div class="container page-inner">
+            <div class="about-hero">
+                <div>
+                    <div class="eyebrow"><span class="pulse"></span> О СЕРВЕРЕ</div>
+                    <h1>WellyFun</h1>
+                    <p class="about-lead">
+                        Анархия без лишних правил и SMP с экономикой, кланами и ивентами.
+                        Мы делаем сервер, на котором интересно возвращаться.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="https://discord.gg/wellyfun" target="_blank" rel="noopener">Discord</a>
+                        <button class="btn btn-ghost" data-page="shop">В магазин</button>
+                    </div>
+                </div>
+                <div class="about-badge">
+                    <div class="about-logo">W</div>
+                    <div class="about-badge-text">WELLY<span>FUN</span><small>since 2026</small></div>
+                </div>
+            </div>
+
+            <div class="about-grid">
+                <article class="feature"><div class="feature-icon">☠</div><h3>Анархия</h3><p>Классическая анархия: гриферство, PvP, кланы и полная свобода действий.</p></article>
+                <article class="feature"><div class="feature-icon">✦</div><h3>SMP</h3><p>Выживание с экономикой, приватами, кейсами и донат-привилегиями.</p></article>
+                <article class="feature"><div class="feature-icon">⚔</div><h3>Ивенты</h3><p>Лут-ивенты каждый час, данжи, казино и сезонные события.</p></article>
+                <article class="feature"><div class="feature-icon">◈</div><h3>Поддержка</h3><p>Живой Discord, тикеты и быстрая помощь по любым вопросам.</p></article>
+            </div>
+
+            <div class="about-stats">
+                <div><b>24/7</b><span>онлайн</span></div>
+                <div><b>2</b><span>режима</span></div>
+                <div><b>12</b><span>привилегий</span></div>
+                <div><b>∞</b><span>возможностей</span></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <div class="brand small"><span class="brand-mark">W</span><span class="brand-name">WELLY<span>FUN</span></span></div>
+        <p>© 2026 WellyFun. Макет сайта — оплата пока не подключена.</p>
+        <div class="footer-links">
+            <button data-page="wiki">Wiki</button>
+            <button data-page="events">Ивенты</button>
+            <button data-page="cases">Кейсы</button>
+            <button data-page="help">Помощь</button>
+            <button data-page="rules">Правила</button>
+            <a href="https://discord.gg/wellyfun" target="_blank" rel="noopener">Discord</a>
+        </div>
+    </div>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card checkout" role="dialog" aria-modal="true">
+        <button class="modal-close" data-close aria-label="Закрыть">×</button>
+
+        <div class="checkout-side">
+            <div class="modal-eyebrow">ОФОРМЛЕНИЕ</div>
+            <div class="co-rank">
+                <div class="co-badge" id="co-badge">VI</div>
+                <div>
+                    <h3 id="co-name">Анарх</h3>
+                    <span class="co-mode" id="co-mode">Анархия</span>
+                </div>
+            </div>
+            <ul class="co-perks" id="co-perks"></ul>
+            <div class="co-total">
+                <span>К оплате</span>
+                <b id="co-price">1 999 ₽</b>
+                <small id="co-duration">навсегда</small>
+            </div>
+        </div>
+
+        <form class="checkout-form" id="checkout-form" novalidate>
+            <div class="field">
+                <label for="nick">Ник на сервере <em>*</em></label>
+                <input id="nick" name="nick" type="text" autocomplete="username" maxlength="16" placeholder="Например: abibaokak">
+                <span class="field-error" id="nick-error"></span>
+            </div>
+
+            <div class="field">
+                <label for="email">Email для чека <em>*</em></label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+                <span class="field-error" id="email-error"></span>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="method">Способ оплаты</label>
+                    <select id="method" name="method">
+                        <option>Банковская карта</option>
+                        <option>СБП</option>
+                        <option>ЮMoney</option>
+                        <option>Криптовалюта</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="promo">Промокод</label>
+                    <input id="promo" name="promo" type="text" maxlength="24" placeholder="Необязательно">
+                </div>
+            </div>
+
+            <label class="checkbox">
+                <input type="checkbox" id="agree" name="agree">
+                <span>Я согласен с <b>правилами доната</b> и понимаю, что привилегия выдаётся на аккаунт без возврата.</span>
+            </label>
+
+            <div class="form-error" id="form-error"></div>
+
+            <button class="btn btn-primary checkout-submit" type="submit">Перейти к оплате</button>
+            <p class="checkout-hint">Это макет. Реальная оплата пока не подключена — форма показывает, как всё будет выглядеть.</p>
+        </form>
+
+        <div class="checkout-success" id="checkout-success" hidden>
+            <div class="success-icon">✓</div>
+            <h3>Заявка создана</h3>
+            <p>Это макет. В настоящей версии здесь откроется оплата, а после неё ранг выдастся автоматически.</p>
+            <div class="success-details">
+                <div><span>Ранг</span><b id="success-rank">—</b></div>
+                <div><span>Ник</span><b id="success-nick">—</b></div>
+                <div><span>Сумма</span><b id="success-price">—</b></div>
+                <div><span>Заявка</span><b id="success-order">—</b></div>
+            </div>
+            <button class="btn btn-primary" data-close>Понятно</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
