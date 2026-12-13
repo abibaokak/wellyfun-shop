@@ -98,7 +98,7 @@
                         <div class="eyebrow"><span class="pulse"></span> ПРИВИЛЕГИИ</div>
                         <h2>Выбери свой ранг</h2>
                     </div>
-                    <p class="section-note">Нажми «Купить», чтобы посмотреть, как будет выглядеть оплата. Пока это макет.</p>
+                    <p class="section-note">Цены и состав привилегий совпадают с магазином. «Купить» открывает оплату на сайте магазина — карта, СБП или криптовалюта, выдача автоматически.</p>
                 </div>
 
                 <div class="shop-tabs" role="tablist">
@@ -112,46 +112,11 @@
 
                 <div class="cards" id="cards-anarchy"></div>
 
-                <div class="anarchy-extra" id="anarchy-extra">
-                    <div class="extra-head">
-                        <div>
-                            <div class="eyebrow"><span class="pulse"></span> ДОПОЛНИТЕЛЬНО</div>
-                            <h3>Товары и валюта</h3>
-                        </div>
-                        <p>Быстрые покупки для Анархии. Без выбора срока — разовые товары.</p>
-                    </div>
-
-                    <div class="product-grid" id="product-grid"></div>
-
-                    <div class="token-card">
-                        <div class="token-copy">
-                            <span class="token-eyebrow">ЖЕТОНЫ</span>
-                            <h3>Купить жетоны</h3>
-                            <p>5000 жетонов = 200 ₽. От 1 до 1 000 000 жетонов — ползунком или вручную.</p>
-                        </div>
-                        <div class="token-controls">
-                            <div class="token-amount-row">
-                                <input id="token-amount" type="number" min="1" max="1000000" value="5000" inputmode="numeric">
-                                <span>жетонов</span>
-                                <b id="token-price">200 ₽</b>
-                            </div>
-                            <input id="token-range" class="token-range" type="range" min="1" max="1000000" value="5000" step="1">
-                            <div class="quick-tokens">
-                                <button type="button" data-tokens="1000">1 000</button>
-                                <button type="button" data-tokens="10000">10 000</button>
-                                <button type="button" data-tokens="100000">100 000</button>
-                                <button type="button" data-tokens="1000000">1 000 000</button>
-                            </div>
-                            <button class="buy-btn token-buy" id="token-buy" type="button">Купить жетоны</button>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="cards hidden" id="cards-smp"></div>
 
                 <div class="shop-footnote">
                     <span class="dot"></span>
-                    Цены и состав привилегий на макете — примерные. Финальные значения согласуем перед запуском оплаты.
+                    «Купить» открывает магазин MyDonate в новой вкладке. Оплата и выдача привилегии проходят там, на ник, который укажешь при покупке.
                 </div>
             </div>
         </section>
@@ -285,9 +250,9 @@
                     <article class="wiki-article" id="wiki-donate">
                         <div class="wiki-article-head">
                             <div class="wiki-icon">08</div>
-                            <div><h2>Донат</h2><p>Ранги, кейсы и жетоны.</p></div>
+                            <div><h2>Донат</h2><p>Привилегии для Анархии и SMP.</p></div>
                         </div>
-                        <p>В магазине есть ранги для Анархии и SMP на 30 дней, 90 дней или навсегда. Отдельно можно купить донат-кейс, набор жетонов или ресурсов. Жетоны покупаются от 1 до 1 000 000 по курсу 5000 жетонов = 200 ₽.</p>
+                        <p>В магазине — привилегии для Анархии и SMP. Оплата картой, СБП или криптовалютой, привилегия выдаётся автоматически на ник, указанный при покупке. Кнопка «Купить» на сайте открывает магазин.</p>
                         <div class="cmd-grid">
                             <div><span class="cmd">/shop</span><small>открыть магазин</small></div>
                             <div><span class="cmd">/menu</span><small>меню сервера</small></div>
@@ -505,7 +470,7 @@
 <footer class="site-footer">
     <div class="container footer-inner">
         <div class="brand small"><span class="brand-mark">W</span><span class="brand-name">WELLY<span>FUN</span></span></div>
-        <p>© 2026 WellyFun. Макет сайта — оплата пока не подключена.</p>
+        <p>© 2026 WellyFun. Оплата и выдача — в магазине MyDonate.</p>
         <div class="footer-links">
             <button data-page="wiki">Wiki</button>
             <button data-page="events">Ивенты</button>
@@ -556,10 +521,9 @@
                 <div class="field">
                     <label for="method">Способ оплаты</label>
                     <select id="method" name="method">
-                        <option>Банковская карта</option>
-                        <option>СБП</option>
-                        <option>ЮMoney</option>
-                        <option>Криптовалюта</option>
+                        <option value="sbp">СБП</option>
+                        <option value="card">Банковская карта РФ</option>
+                        <option value="crypto">Криптовалюта (CryptoBot)</option>
                     </select>
                 </div>
                 <div class="field">
@@ -575,19 +539,20 @@
 
             <div class="form-error" id="form-error"></div>
 
-            <button class="btn btn-primary checkout-submit" type="submit">Перейти к оплате</button>
-            <p class="checkout-hint">Это макет. Реальная оплата пока не подключена — форма показывает, как всё будет выглядеть.</p>
+            <button class="btn btn-primary checkout-submit" id="checkout-submit" type="submit">Перейти к оплате</button>
+            <p class="checkout-hint">Оплата проходит на защищённой странице платёжного сервиса. Привилегия выдаётся автоматически.</p>
         </form>
 
         <div class="checkout-success" id="checkout-success" hidden>
             <div class="success-icon">✓</div>
-            <h3>Заявка создана</h3>
-            <p>Это макет. В настоящей версии здесь откроется оплата, а после неё ранг выдастся автоматически.</p>
+            <h3>Заказ создан</h3>
+            <p id="success-hint">Отсканируй QR-код в приложении банка или открой страницу оплаты.</p>
+            <img class="success-qr" id="success-qr" alt="QR для оплаты" hidden>
             <div class="success-details">
-                <div><span>Ранг</span><b id="success-rank">—</b></div>
+                <div><span>Привилегия</span><b id="success-rank">—</b></div>
                 <div><span>Ник</span><b id="success-nick">—</b></div>
                 <div><span>Сумма</span><b id="success-price">—</b></div>
-                <div><span>Заявка</span><b id="success-order">—</b></div>
+                <div><span>Заказ</span><b id="success-order">—</b></div>
             </div>
             <button class="btn btn-primary" data-close>Понятно</button>
         </div>
