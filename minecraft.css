@@ -544,3 +544,21 @@ body {
     .rank-art { margin: -24px -24px 14px; }
 }
 
+.success-qr {
+    display: block;
+    width: 210px;
+    height: 210px;
+    margin: 14px auto 6px;
+    padding: 8px;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.success-qr[hidden] { display: none; }
+
+.buy-btn[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: grayscale(0.4);
+}
+

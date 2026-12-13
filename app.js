@@ -1,8 +1,28 @@
 const DURATIONS = [
-    { id: "30", short: "30 дней", label: "за 30 дней" },
-    { id: "90", short: "90 дней", label: "за 90 дней" },
-    { id: "forever", short: "Навсегда", label: "навсегда" }
+    { id: "30", short: "30 дней", label: "за 30 дней" }
 ];
+
+const PAYMENT_ENDPOINT = "https://grand-dragon-53161c.netlify.app/.netlify/functions/pay";
+
+// ID товаров в магазине MyDonate (30 дней).
+const RANK_PRODUCTS = {
+    anarchy: {
+        beglets: 52245,
+        maroder: 52246,
+        golovorez: 52818,
+        palach: 52820,
+        vladyka: 52825,
+        anarh: 65295
+    },
+    smp: {
+        playerplus: 36652,
+        scout: 36653,
+        grief: 39015,
+        overlord: 39016,
+        welly: 39017,
+        imperator: 39019
+    }
+};
 
 const ANARCHY_RANKS = [
     {
@@ -279,6 +299,7 @@ function openModal(mode, id, duration) {
         type: "rank",
         mode,
         rank,
+        productId: RANK_PRODUCTS[mode]?.[id] || null,
         duration: selected,
         badge: rank.tag,
         name: rank.name,
@@ -379,9 +400,9 @@ function rankCard(rank, mode) {
                 ${rank.perks.map(perk => `<li>${perk}</li>`).join("")}
             </ul>
             <div class="rank-bottom">
-                <div class="duration-switch" data-duration-group>
+                ${DURATIONS.length > 1 ? `<div class="duration-switch" data-duration-group>
                     ${durationButtons(rank)}
-                </div>
+                </div>` : ""}
                 <div class="rank-price-row">
                     <div class="rank-price">${formatPrice(rank.prices[active])}</div>
                     <div class="rank-term">${durationLabel(active)}</div>
@@ -409,7 +430,7 @@ function productCard(product) {
             <p>${product.desc}</p>
             <div class="product-bottom">
                 <b>${formatPrice(product.price)}</b>
-                <button class="buy-btn" data-product="${product.id}">Купить</button>
+                <button class="buy-btn" type="button" disabled title="Скоро добавим в магазин">Скоро</button>
             </div>
         </article>
     `;
@@ -506,7 +527,7 @@ function updateCardDuration(card, duration) {
     });
 }
 
-checkoutForm.addEventListener("submit", event => {
+checkoutForm.addEventListener("submit", async event => {
     event.preventDefault();
     if (!state.order) return;
 
@@ -514,6 +535,8 @@ checkoutForm.addEventListener("submit", event => {
     const nick = document.getElementById("nick").value.trim();
     const email = document.getElementById("email").value.trim();
     const agree = document.getElementById("agree").checked;
+    const method = document.getElementById("method")?.value || "sbp";
+    const promo = document.getElementById("promo")?.value.trim() || "";
     let valid = true;
 
     if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) {
@@ -535,12 +558,63 @@ checkoutForm.addEventListener("submit", event => {
 
     if (!valid) return;
 
-    const orderId = "WF-" + Math.floor(100000 + Math.random() * 900000);
-    setText("success-rank", state.order.successLabel);
-    setText("success-nick", nick);
-    setText("success-price", state.order.priceLabel);
-    setText("success-order", orderId);
-    showSuccessView();
+    if (!state.order.productId) {
+        setText("form-error", "Этот товар пока нельзя купить на сайте — скоро добавим.");
+        return;
+    }
+
+    const submit = document.querySelector(".checkout-submit");
+    const label = submit ? submit.textContent : "";
+    if (submit) {
+        submit.disabled = true;
+        submit.textContent = "Создаём заказ…";
+    }
+
+    try {
+        const response = await fetch(PAYMENT_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+                productId: state.order.productId,
+                nickname: nick,
+                email,
+                promocode: promo,
+                payment_method: method,
+                honeypot: ""
+            })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(data.local_message || data.error || data.message || "Не удалось создать заказ");
+        }
+
+        if (data.url) {
+            window.location.href = data.url;
+            return;
+        }
+        if (data.qr) {
+            setText("success-rank", state.order.successLabel);
+            setText("success-nick", nick);
+            setText("success-price", state.order.priceLabel);
+            setText("success-order", data.order_id || "—");
+            const qr = document.getElementById("success-qr");
+            if (qr) {
+                qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(data.qr);
+                qr.hidden = false;
+            }
+            showSuccessView();
+            return;
+        }
+        throw new Error("Магазин не вернул ссылку на оплату");
+    } catch (error) {
+        setText("form-error", "Ошибка: " + (error.message || "попробуй ещё раз"));
+    } finally {
+        if (submit) {
+            submit.disabled = false;
+            submit.textContent = label;
+        }
+    }
 });
 
 ["nick", "email"].forEach(id => {

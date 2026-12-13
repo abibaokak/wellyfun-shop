@@ -98,7 +98,7 @@
                         <div class="eyebrow"><span class="pulse"></span> ПРИВИЛЕГИИ</div>
                         <h2>Выбери свой ранг</h2>
                     </div>
-                    <p class="section-note">Нажми «Купить», чтобы посмотреть, как будет выглядеть оплата. Пока это макет.</p>
+                    <p class="section-note">Цены указаны за 30 дней. Оплата картой, СБП или криптовалютой — привилегия выдаётся автоматически.</p>
                 </div>
 
                 <div class="shop-tabs" role="tablist">
@@ -142,7 +142,7 @@
                                 <button type="button" data-tokens="100000">100 000</button>
                                 <button type="button" data-tokens="1000000">1 000 000</button>
                             </div>
-                            <button class="buy-btn token-buy" id="token-buy" type="button">Купить жетоны</button>
+                            <button class="buy-btn token-buy" id="token-buy" type="button" disabled title="Скоро добавим в магазин">Скоро в продаже</button>
                         </div>
                     </div>
                 </div>
@@ -151,7 +151,7 @@
 
                 <div class="shop-footnote">
                     <span class="dot"></span>
-                    Цены и состав привилегий на макете — примерные. Финальные значения согласуем перед запуском оплаты.
+                    Все привилегии продаются на 30 дней. Кейсы и жетоны добавим позже. После оплаты ранг выдаётся автоматически на ник, указанный при покупке.
                 </div>
             </div>
         </section>
@@ -505,7 +505,7 @@
 <footer class="site-footer">
     <div class="container footer-inner">
         <div class="brand small"><span class="brand-mark">W</span><span class="brand-name">WELLY<span>FUN</span></span></div>
-        <p>© 2026 WellyFun. Макет сайта — оплата пока не подключена.</p>
+        <p>© 2026 WellyFun. Оплата и выдача — автоматически.</p>
         <div class="footer-links">
             <button data-page="wiki">Wiki</button>
             <button data-page="events">Ивенты</button>
@@ -556,10 +556,9 @@
                 <div class="field">
                     <label for="method">Способ оплаты</label>
                     <select id="method" name="method">
-                        <option>Банковская карта</option>
-                        <option>СБП</option>
-                        <option>ЮMoney</option>
-                        <option>Криптовалюта</option>
+                        <option value="sbp">СБП</option>
+                        <option value="card">Банковская карта РФ</option>
+                        <option value="crypto">Криптовалюта (CryptoBot)</option>
                     </select>
                 </div>
                 <div class="field">
@@ -576,18 +575,19 @@
             <div class="form-error" id="form-error"></div>
 
             <button class="btn btn-primary checkout-submit" type="submit">Перейти к оплате</button>
-            <p class="checkout-hint">Это макет. Реальная оплата пока не подключена — форма показывает, как всё будет выглядеть.</p>
+            <p class="checkout-hint">После оплаты привилегия выдаётся автоматически на указанный ник. Оплата проходит на защищённой странице платёжного сервиса.</p>
         </form>
 
         <div class="checkout-success" id="checkout-success" hidden>
             <div class="success-icon">✓</div>
-            <h3>Заявка создана</h3>
-            <p>Это макет. В настоящей версии здесь откроется оплата, а после неё ранг выдастся автоматически.</p>
+            <h3>Заказ создан</h3>
+            <p>Отсканируй QR-код в приложении банка или вернись на страницу оплаты.</p>
+            <img class="success-qr" id="success-qr" alt="QR для оплаты" hidden>
             <div class="success-details">
-                <div><span>Ранг</span><b id="success-rank">—</b></div>
+                <div><span>Привилегия</span><b id="success-rank">—</b></div>
                 <div><span>Ник</span><b id="success-nick">—</b></div>
                 <div><span>Сумма</span><b id="success-price">—</b></div>
-                <div><span>Заявка</span><b id="success-order">—</b></div>
+                <div><span>Заказ</span><b id="success-order">—</b></div>
             </div>
             <button class="btn btn-primary" data-close>Понятно</button>
         </div>
