@@ -394,7 +394,7 @@ function rankCard(rank, mode) {
     const active = state.durations[rank.id] || "30";
     const image = mode === "anarchy" ? ANARCHY_IMAGES[rank.id] : SMP_IMAGES[rank.id];
     const art = image
-        ? `<div class="rank-art ${mode === "smp" ? "smp" : ""}"><img src="${image}" alt="${rank.name} — ${mode === "anarchy" ? "Анархия" : "SMP"}"></div>`
+        ? `<div class="rank-art ${mode === "smp" ? "smp" : ""}"><img src="${image}" alt="${rank.name} - ${mode === "anarchy" ? "Анархия" : "SMP"}"></div>`
         : `<div class="rank-art placeholder"><strong>${rank.name}</strong><span>${mode === "anarchy" ? "ANARCHY" : "SMP"}</span></div>`;
     return `
         <article class="rank-card ${rank.featured ? "featured" : ""}"
@@ -559,7 +559,7 @@ checkoutForm.addEventListener("submit", async event => {
 
     if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) {
         document.getElementById("nick").closest(".field").classList.add("invalid");
-        setText("nick-error", "3–16 символов: латиница, цифры и _");
+        setText("nick-error", "3-16 символов: латиница, цифры и _");
         valid = false;
     }
 
@@ -577,7 +577,7 @@ checkoutForm.addEventListener("submit", async event => {
     if (!valid) return;
 
     if (!state.order.productId) {
-        setText("form-error", "Этот товар пока нельзя купить на сайте — скоро добавим.");
+        setText("form-error", "Этот товар пока нельзя купить на сайте - скоро добавим.");
         return;
     }
 
@@ -615,7 +615,7 @@ checkoutForm.addEventListener("submit", async event => {
             setText("success-rank", state.order.successLabel);
             setText("success-nick", nick);
             setText("success-price", state.order.priceLabel);
-            setText("success-order", data.order_id || "—");
+            setText("success-order", data.order_id || "-");
             const qr = document.getElementById("success-qr");
             if (qr) {
                 qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(data.qr);
