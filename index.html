@@ -4,39 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WellyFun — Донат-магазин</title>
-    <meta name="description" content="Донат-магазин сервера WellyFun: привилегии для Анархии и SMP.">
+    <meta name="description" content="Донат-магазин сервера WellyFun: привилегии для Анархии и SMP, кейсы и жетоны.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="minecraft.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V19h13V9.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8c-2-3-6-3-6-1s4 2 6 1c2 1 6 1 6-1s-4-2-6 1z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.4a2.8 2.8 0 1 1 4 2.5c-.8.4-1.2 1-1.2 1.8"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h3l2.6 12.2h10.6l2.3-8.7H6.2"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.3.5a18.3 18.3 0 0 1 4.3 1.4 15.3 15.3 0 0 0-13 0A18.3 18.3 0 0 1 10.7 3.5L10.4 3a19.8 19.8 0 0 0-4.9 1.4C2.6 8.8 1.8 13 2.2 17.1A19.9 19.9 0 0 0 8.3 20l.7-1.1a12.7 12.7 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.7 12.7 0 0 1-2 1l.7 1.1a19.9 19.9 0 0 0 6.1-2.9c.5-4.8-.6-9-3.5-12.7ZM8.7 14.6c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm6.6 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 9.5h3.8l3.2 3.3V16h-7"/><circle cx="6.5" cy="17.6" r="1.7"/><circle cx="17" cy="17.6" r="1.7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.3.9-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.9z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.8-5.6 7.5-5.6s6.7 2 7.5 5.6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2.6a1.9 1.9 0 0 0 0 3.8V17a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2.6a1.9 1.9 0 0 0 0-3.8z"/><path d="M14.5 6.5v2M14.5 11v2M14.5 15.5v2"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M8.5 12l2.6 2.6 4.6-5"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l1.2-10.5-5.4 3.4L12 4.5 7.2 10.9 1.8 7.5z"/></symbol>
+</svg>
 
 <header class="site-header">
     <div class="container header-inner">
         <a class="brand" href="#" data-page="shop">
-            <span class="brand-mark">W</span>
-            <span class="brand-name">WELLY<span>FUN</span></span>
+            <img class="brand-logo" src="favicon.png" alt="WellyFun">
+            <span class="brand-name">WELLY<b>FUN</b></span>
         </a>
 
         <nav class="nav" id="nav">
-            <button class="nav-link active" data-page="shop">Магазин</button>
-            <button class="nav-link" data-page="wiki">Wiki</button>
-            <button class="nav-link" data-page="events">Ивенты</button>
-            <button class="nav-link" data-page="cases">Кейсы</button>
-            <button class="nav-link" data-page="help">Помощь</button>
-            <button class="nav-link" data-page="rules">Правила</button>
-            <button class="nav-link" data-page="about">О нас</button>
+            <button class="nav-link active" data-page="shop"><svg class="ic"><use href="#i-home"/></svg>Магазин</button>
+            <button class="nav-link" data-page="wiki"><svg class="ic"><use href="#i-book"/></svg>Wiki</button>
+            <button class="nav-link" data-page="events"><svg class="ic"><use href="#i-bolt"/></svg>Ивенты</button>
+            <button class="nav-link" data-page="cases"><svg class="ic"><use href="#i-gift"/></svg>Кейсы</button>
+            <button class="nav-link" data-page="help"><svg class="ic"><use href="#i-help"/></svg>Помощь</button>
+            <button class="nav-link" data-page="rules"><svg class="ic"><use href="#i-doc"/></svg>Правила</button>
+            <button class="nav-link" data-page="about"><svg class="ic"><use href="#i-info"/></svg>О нас</button>
         </nav>
 
         <div class="header-actions">
             <a class="discord-link" href="https://discord.gg/wellyfun" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.3.5a18.3 18.3 0 0 1 4.3 1.4 15.3 15.3 0 0 0-13 0A18.3 18.3 0 0 1 10.7 3.5L10.4 3a19.8 19.8 0 0 0-4.9 1.4C2.6 8.8 1.8 13 2.2 17.1A19.9 19.9 0 0 0 8.3 20l.7-1.1a12.7 12.7 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.7 12.7 0 0 1-2 1l.7 1.1a19.9 19.9 0 0 0 6.1-2.9c.5-4.8-.6-9-3.5-12.7ZM8.7 14.6c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm6.6 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg>
                 Discord
             </a>
             <button class="burger" id="burger" aria-label="Меню">
@@ -49,65 +67,69 @@
 <main>
     <!-- ================= МАГАЗИН ================= -->
     <section class="page active" id="page-shop">
-        <section class="store-banner">
-            <img src="banner.png" alt="WellyFun — донат-магазин">
-        </section>
-
-        <section class="hero">
-            <div class="container hero-inner">
-                <div class="hero-copy">
-                    <div class="eyebrow"><span class="pulse"></span> ДОНАТ-МАГАЗИН</div>
-                    <h1>Твой ранг.<br><span class="grad-text">Твои правила.</span></h1>
-                    <p class="hero-lead">
-                        Привилегии для Анархии и SMP. Выдача автоматическая,
-                        поддержка — в Discord. Выбери режим и забери свой ранг.
-                    </p>
-                    <div class="hero-actions">
-                        <button class="btn btn-primary" data-scroll="shop-cards">Выбрать ранг</button>
-                        <a class="btn btn-ghost" href="https://discord.gg/wellyfun" target="_blank" rel="noopener">Задать вопрос</a>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="stat"><b>2</b><span>режима</span></div>
-                        <div class="stat"><b>12</b><span>рангов</span></div>
-                        <div class="stat"><b>1–5 мин</b><span>выдача</span></div>
-                    </div>
-                </div>
-
-                <div class="hero-visual" aria-hidden="true">
-                    <div class="hero-card hero-card-back"></div>
-                    <div class="hero-card hero-card-front">
-                        <div class="hc-top">
-                            <span class="hc-chip">ANARCHY</span>
-                            <span class="hc-rank">VI</span>
+        <div class="container">
+            <section class="hero-wrap">
+                <div class="hero">
+                    <div class="hero-copy">
+                        <div class="eyebrow"><i></i> Донат-магазин</div>
+                        <h1>Твой ранг.<br><span class="grad-text">Твои правила.</span></h1>
+                        <p class="hero-lead">
+                            Привилегии для Анархии и SMP. Выдача автоматическая,
+                            поддержка — в Discord. Выбери режим и забери свой ранг.
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" data-scroll="shop-cards">Выбрать ранг</button>
+                            <a class="btn btn-light" href="https://discord.gg/wellyfun" target="_blank" rel="noopener">Задать вопрос</a>
                         </div>
-                        <div class="hc-name">АНАРХ</div>
-                        <div class="hc-line"></div>
-                        <div class="hc-perk">Абсолютная власть</div>
-                        <div class="hc-perk">Легендарный префикс</div>
-                        <div class="hc-perk">Все возможности</div>
-                        <div class="hc-price">от 699 ₽</div>
+                        <div class="hero-stats">
+                            <div class="stat"><b>2</b><span>режима</span></div>
+                            <div class="stat"><b>12</b><span>рангов</span></div>
+                            <div class="stat"><b>1–5 мин</b><span>выдача</span></div>
+                        </div>
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                        <img src="crown.webp" alt="">
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <section class="shop" id="shop-cards">
-            <div class="container">
+                <aside class="hero-side">
+                    <div class="side-item">
+                        <span class="side-ico" style="background:#fff2dc;color:#e07a00"><svg class="ic"><use href="#i-truck"/></svg></span>
+                        <div><h4>Выдача автоматически</h4><p>Ранг приходит на ник за 1–5 минут</p></div>
+                    </div>
+                    <div class="side-item">
+                        <span class="side-ico" style="background:#efeaff;color:#6d4bff"><svg class="ic"><use href="#i-shield"/></svg></span>
+                        <div><h4>Безопасная оплата</h4><p>Карта, СБП или криптовалюта</p></div>
+                    </div>
+                    <div class="side-item">
+                        <span class="side-ico" style="background:#e8f1ff;color:#2f6fe0"><svg class="ic"><use href="#i-gift"/></svg></span>
+                        <div><h4>Кейсы и жетоны</h4><p>Дополнительные товары для Анархии</p></div>
+                    </div>
+                    <div class="side-card">
+                        <img src="favicon.png" alt="WellyFun">
+                        <div>
+                            <h4>WellyFun · since 2026</h4>
+                            <p>Анархия и SMP: ранги, кейсы, жетоны и ивенты каждый час.</p>
+                        </div>
+                        <a class="btn btn-primary btn-sm" href="https://discord.gg/wellyfun" target="_blank" rel="noopener">
+                            <svg class="ic"><use href="#i-discord"/></svg> Discord
+                        </a>
+                    </div>
+                </aside>
+            </section>
+
+            <section class="shop" id="shop-cards">
                 <div class="section-head">
                     <div>
-                        <div class="eyebrow"><span class="pulse"></span> ПРИВИЛЕГИИ</div>
+                        <div class="eyebrow"><i></i> Привилегии</div>
                         <h2>Выбери свой ранг</h2>
                     </div>
                     <p class="section-note">Цены указаны за 30 дней. Оплата картой, СБП или криптовалютой — привилегия выдаётся автоматически.</p>
                 </div>
 
                 <div class="shop-tabs" role="tablist">
-                    <button class="shop-tab active" data-mode="anarchy" role="tab">
-                        <span class="tab-dot"></span> Анархия
-                    </button>
-                    <button class="shop-tab" data-mode="smp" role="tab">
-                        <span class="tab-dot"></span> SMP
-                    </button>
+                    <button class="shop-tab active" data-mode="anarchy" role="tab"><span class="tab-dot"></span> Анархия</button>
+                    <button class="shop-tab" data-mode="smp" role="tab"><span class="tab-dot" style="background:#5865f2;box-shadow:0 0 0 3px rgba(88,101,242,.2)"></span> SMP</button>
                 </div>
 
                 <div class="cards" id="cards-anarchy"></div>
@@ -115,7 +137,7 @@
                 <div class="anarchy-extra" id="anarchy-extra">
                     <div class="extra-head">
                         <div>
-                            <div class="eyebrow"><span class="pulse"></span> ДОПОЛНИТЕЛЬНО</div>
+                            <div class="eyebrow"><i></i> Дополнительно</div>
                             <h3>Товары и валюта</h3>
                         </div>
                         <p>Быстрые покупки для Анархии. Без выбора срока — разовые товары.</p>
@@ -124,18 +146,19 @@
                     <div class="product-grid" id="product-grid"></div>
 
                     <div class="token-card">
-                        <div class="token-copy">
-                            <span class="token-eyebrow">ЖЕТОНЫ</span>
-                            <h3>Купить жетоны</h3>
-                            <p>5000 жетонов = 200 ₽. От 1 до 1 000 000 жетонов — ползунком или вручную.</p>
+                        <div class="token-art">
+                            <img src="tokens.webp" alt="Жетоны WellyFun">
                         </div>
                         <div class="token-controls">
+                            <span class="token-eyebrow">Жетоны</span>
+                            <h3>Купить жетоны</h3>
+                            <p>5000 жетонов = 200 ₽. От 1 до 1 000 000 жетонов — ползунком или вручную.</p>
                             <div class="token-amount-row">
-                                <input id="token-amount" type="number" min="1" max="1000000" value="5000" inputmode="numeric">
+                                <input id="token-amount" type="number" min="1" max="1000000" value="5000" inputmode="numeric" aria-label="Количество жетонов">
                                 <span>жетонов</span>
                                 <b id="token-price">200 ₽</b>
                             </div>
-                            <input id="token-range" class="token-range" type="range" min="1" max="1000000" value="5000" step="1">
+                            <input id="token-range" class="token-range" type="range" min="1" max="1000000" value="5000" step="1" aria-label="Ползунок жетонов">
                             <div class="quick-tokens">
                                 <button type="button" data-tokens="1000">1 000</button>
                                 <button type="button" data-tokens="10000">10 000</button>
@@ -153,8 +176,27 @@
                     <span class="dot"></span>
                     Все привилегии продаются на 30 дней. Кейсы и жетоны добавим позже. После оплаты ранг выдаётся автоматически на ник, указанный при покупке.
                 </div>
+            </section>
+
+            <div class="wide-banners">
+                <div class="wide-banner">
+                    <span class="wb-ico" style="background:#efeaff;color:#6d4bff"><svg class="ic"><use href="#i-help"/></svg></span>
+                    <div>
+                        <h3>Остались вопросы?</h3>
+                        <p>Живой Discord, тикеты и быстрые ответы по покупкам и выдаче.</p>
+                    </div>
+                    <a class="btn btn-primary btn-sm" href="https://discord.gg/wellyfun" target="_blank" rel="noopener">Открыть Discord</a>
+                </div>
+                <div class="wide-banner orange">
+                    <span class="wb-ico" style="background:#fff2dc;color:#e07a00"><svg class="ic"><use href="#i-gift"/></svg></span>
+                    <div>
+                        <h3>Кейсы и награды</h3>
+                        <p>Донат-кейс, ресурсный кейс, кейс с жетонами и фри-кейс раз в вайп.</p>
+                    </div>
+                    <button class="btn btn-light btn-sm" data-page="cases">Смотреть кейсы</button>
+                </div>
             </div>
-        </section>
+        </div>
     </section>
 
     <!-- ================= WIKI ================= -->
@@ -162,7 +204,7 @@
         <div class="container page-inner">
             <div class="page-head wiki-head">
                 <div>
-                    <div class="eyebrow"><span class="pulse"></span> БАЗА ЗНАНИЙ</div>
+                    <div class="eyebrow"><i></i> База знаний</div>
                     <h1>Wiki</h1>
                     <p>Команды, механики и ответы на частые вопросы — коротко и по делу.</p>
                 </div>
@@ -309,7 +351,7 @@
     <section class="page" id="page-events">
         <div class="container page-inner">
             <div class="page-head">
-                <div class="eyebrow"><span class="pulse"></span> АВТОМАТИЧЕСКИЕ СОБЫТИЯ</div>
+                <div class="eyebrow"><i></i> Автоматические события</div>
                 <h1>Ивенты</h1>
                 <p>Каждый час на сервере появляется лут-ивент. Голосуй, ищи координаты и забирай добычу.</p>
             </div>
@@ -323,19 +365,22 @@
 
             <div class="event-grid">
                 <article class="event-card" style="--event:#ff5252"><span class="event-tag">PVP</span><h3>Сундук Ярости</h3><p>Один сундук, три редкости лута и полный PvP.</p></article>
-                <article class="event-card" style="--event:#b388ff"><span class="event-tag">РИСК</span><h3>Шалкер Хаоса</h3><p>50% шанс взрыва при открытии. Внутри — дорогой лут.</p></article>
-                <article class="event-card" style="--event:#a5d6a7"><span class="event-tag">МИРНЫЙ</span><h3>Мирный Дроп</h3><p>PvP отключено в радиусе 20 блоков. Спокойный лут.</p></article>
-                <article class="event-card" style="--event:#ffd54f"><span class="event-tag">РЕСУРСЫ</span><h3>Аирдроп</h3><p>Сундук с обломками незерита и редкими предметами.</p></article>
-                <article class="event-card" style="--event:#80deea"><span class="event-tag">ЛЕГЕНДА</span><h3>Капсула Времени</h3><p>5% шанс на легендарку, книги и зелья.</p></article>
-                <article class="event-card" style="--event:#64b5f6"><span class="event-tag">МОРЕ</span><h3>Бочка Пирата</h3><p>Сокровища морей, трезубец и ресурсы.</p></article>
-                <article class="event-card" style="--event:#d7ccc8"><span class="event-tag">ЕДА</span><h3>Ящик с Припасами</h3><p>Еда, блоки и ресурсы для выживания.</p></article>
-                <article class="event-card" style="--event:#90a4ae"><span class="event-tag">ТЬМА</span><h3>Сундук Мертвеца</h3><p>При открытии даёт слепоту на 3 секунды.</p></article>
-                <article class="event-card" style="--event:#ffb74d"><span class="event-tag">ЛОВУШКА</span><h3>Двойной Сундук</h3><p>Два сундука: один с лутом, второй — ловушка.</p></article>
-                <article class="event-card" style="--event:#81c784"><span class="event-tag">МОБЫ</span><h3>Сундук Охотника</h3><p>При открытии спавнит трёх зомби.</p></article>
+                <article class="event-card" style="--event:#8b5cf6"><span class="event-tag">РИСК</span><h3>Шалкер Хаоса</h3><p>50% шанс взрыва при открытии. Внутри — дорогой лут.</p></article>
+                <article class="event-card" style="--event:#22a06b"><span class="event-tag">МИРНЫЙ</span><h3>Мирный Дроп</h3><p>PvP отключено в радиусе 20 блоков. Спокойный лут.</p></article>
+                <article class="event-card" style="--event:#eab308"><span class="event-tag">РЕСУРСЫ</span><h3>Аирдроп</h3><p>Сундук с обломками незерита и редкими предметами.</p></article>
+                <article class="event-card" style="--event:#06b6d4"><span class="event-tag">ЛЕГЕНДА</span><h3>Капсула Времени</h3><p>5% шанс на легендарку, книги и зелья.</p></article>
+                <article class="event-card" style="--event:#3b82f6"><span class="event-tag">МОРЕ</span><h3>Бочка Пирата</h3><p>Сокровища морей, трезубец и ресурсы.</p></article>
+                <article class="event-card" style="--event:#d97706"><span class="event-tag">ЕДА</span><h3>Ящик с Припасами</h3><p>Еда, блоки и ресурсы для выживания.</p></article>
+                <article class="event-card" style="--event:#64748b"><span class="event-tag">ТЬМА</span><h3>Сундук Мертвеца</h3><p>При открытии даёт слепоту на 3 секунды.</p></article>
+                <article class="event-card" style="--event:#f97316"><span class="event-tag">ЛОВУШКА</span><h3>Двойной Сундук</h3><p>Два сундука: один с лутом, второй — ловушка.</p></article>
+                <article class="event-card" style="--event:#16a34a"><span class="event-tag">МОБЫ</span><h3>Сундук Охотника</h3><p>При открытии спавнит трёх зомби.</p></article>
             </div>
 
             <div class="help-cta">
-                <div><h3>Хочешь свой ивент?</h3><p>Администраторы могут запустить любой ивент мгновенно командой <span class="cmd">/wellyevents instant random</span>.</p></div>
+                <div>
+                    <span class="info-icon" style="margin:0"><svg class="ic"><use href="#i-book"/></svg></span>
+                    <div><h3>Хочешь свой ивент?</h3><p>Администраторы могут запустить любой ивент мгновенно командой <span class="cmd">/wellyevents instant random</span>.</p></div>
+                </div>
                 <button class="btn btn-primary" data-page="wiki">Открыть Wiki</button>
             </div>
         </div>
@@ -345,38 +390,42 @@
     <section class="page" id="page-cases">
         <div class="container page-inner">
             <div class="page-head">
-                <div class="eyebrow"><span class="pulse"></span> НАГРАДЫ</div>
+                <div class="eyebrow"><i></i> Награды</div>
                 <h1>Кейсы</h1>
                 <p>Бесплатные и донат-кейсы с ресурсами, жетонами и редкими предметами.</p>
             </div>
 
             <div class="case-grid">
-                <article class="case-card" style="--case:#7dffb0">
-                    <div class="case-top"><span class="case-icon">▣</span><span class="case-label">РЕСУРСЫ</span></div>
+                <article class="case-card" style="--case:#22a06b">
+                    <div class="case-art"><img src="case_resources.webp" alt="Ресурсный кейс"></div>
+                    <span class="case-label">Ресурсы</span>
                     <h3>Ресурсный кейс</h3>
                     <p>Блоки, еда, инструменты и базовые ресурсы для старта и строительства.</p>
                     <ul><li>Блоки и еда</li><li>Инструменты</li><li>Ресурсы для крафта</li></ul>
                     <div class="case-foot"><span>в игре</span><span class="cmd">/shop</span></div>
                 </article>
 
-                <article class="case-card" style="--case:#6ce7ff">
-                    <div class="case-top"><span class="case-icon">✦</span><span class="case-label">ВАЛЮТА</span></div>
+                <article class="case-card" style="--case:#7c5cff">
+                    <div class="case-art"><img src="case_tokens.webp" alt="Кейс с жетонами"></div>
+                    <span class="case-label">Валюта</span>
                     <h3>Кейс с жетонами</h3>
                     <p>Жетоны для донат-магазина: ранги, кейсы и быстрые покупки.</p>
                     <ul><li>Жетоны PlayerPoints</li><li>Шанс на крупный номинал</li><li>Для донат-магазина</li></ul>
                     <div class="case-foot"><span>в игре</span><span class="cmd">/shop</span></div>
                 </article>
 
-                <article class="case-card" style="--case:#ffd166">
-                    <div class="case-top"><span class="case-icon">◆</span><span class="case-label">БЕСПЛАТНО</span></div>
+                <article class="case-card" style="--case:#eab308">
+                    <div class="case-art"><span class="case-icon">🎁</span></div>
+                    <span class="case-label">Бесплатно</span>
                     <h3>Фри-кейс</h3>
                     <p>Бесплатный кейс раз в вайп. Забирай награду без оплаты.</p>
                     <ul><li>1 ключ за вайп</li><li>Ресурсы и жетоны</li><li>Шанс на редкий предмет</li></ul>
                     <div class="case-foot"><span>бесплатно</span><span class="cmd">/freecase</span></div>
                 </article>
 
-                <article class="case-card featured" style="--case:#ff9d3c">
-                    <div class="case-top"><span class="case-icon">★</span><span class="case-label">ДОНАТ</span></div>
+                <article class="case-card featured" style="--case:#ff9d1e">
+                    <div class="case-art"><img src="case_donate.webp" alt="Донат-кейс"></div>
+                    <span class="case-label">Донат</span>
                     <h3>Донат-кейс</h3>
                     <p>Кейс с шансом на донат-ранг, жетоны и редкие предметы.</p>
                     <ul><li>Случайный донат-ранг</li><li>Жетоны и ресурсы</li><li>Шанс на редкий предмет</li></ul>
@@ -385,7 +434,10 @@
             </div>
 
             <div class="help-cta">
-                <div><h3>Не знаешь, что выпадет?</h3><p>Полный список кейсов и наград смотри в Wiki.</p></div>
+                <div>
+                    <span class="info-icon" style="margin:0"><svg class="ic"><use href="#i-star"/></svg></span>
+                    <div><h3>Не знаешь, что выпадет?</h3><p>Полный список кейсов и наград смотри в Wiki.</p></div>
+                </div>
                 <button class="btn btn-primary" data-page="wiki">Открыть Wiki</button>
             </div>
         </div>
@@ -395,7 +447,7 @@
     <section class="page" id="page-help">
         <div class="container page-inner">
             <div class="page-head">
-                <div class="eyebrow"><span class="pulse"></span> ПОДДЕРЖКА</div>
+                <div class="eyebrow"><i></i> Поддержка</div>
                 <h1>Помощь</h1>
                 <p>Всё, что нужно знать перед покупкой привилегии.</p>
             </div>
@@ -435,8 +487,11 @@
 
             <div class="help-cta">
                 <div>
-                    <h3>Не нашёл ответ?</h3>
-                    <p>Напиши в Discord — отвечаем быстро.</p>
+                    <span class="info-icon" style="margin:0"><svg class="ic"><use href="#i-discord"/></svg></span>
+                    <div>
+                        <h3>Не нашёл ответ?</h3>
+                        <p>Напиши в Discord — отвечаем быстро.</p>
+                    </div>
                 </div>
                 <a class="btn btn-primary" href="https://discord.gg/wellyfun" target="_blank" rel="noopener">Открыть Discord</a>
             </div>
@@ -447,7 +502,7 @@
     <section class="page" id="page-rules">
         <div class="container page-inner">
             <div class="page-head">
-                <div class="eyebrow"><span class="pulse"></span> ВАЖНО</div>
+                <div class="eyebrow"><i></i> Важно</div>
                 <h1>Правила доната</h1>
                 <p>Коротко и без юридического тумана.</p>
             </div>
@@ -468,7 +523,7 @@
         <div class="container page-inner">
             <div class="about-hero">
                 <div>
-                    <div class="eyebrow"><span class="pulse"></span> О СЕРВЕРЕ</div>
+                    <div class="eyebrow"><i></i> О сервере</div>
                     <h1>WellyFun</h1>
                     <p class="about-lead">
                         Анархия без лишних правил и SMP с экономикой, кланами и ивентами.
@@ -476,11 +531,11 @@
                     </p>
                     <div class="hero-actions">
                         <a class="btn btn-primary" href="https://discord.gg/wellyfun" target="_blank" rel="noopener">Discord</a>
-                        <button class="btn btn-ghost" data-page="shop">В магазин</button>
+                        <button class="btn btn-light" data-page="shop">В магазин</button>
                     </div>
                 </div>
                 <div class="about-badge">
-                    <div class="about-logo">W</div>
+                    <div class="about-logo"><img src="favicon.png" alt="WellyFun"></div>
                     <div class="about-badge-text">WELLY<span>FUN</span><small>since 2026</small></div>
                 </div>
             </div>
@@ -504,7 +559,7 @@
 
 <footer class="site-footer">
     <div class="container footer-inner">
-        <div class="brand small"><span class="brand-mark">W</span><span class="brand-name">WELLY<span>FUN</span></span></div>
+        <div class="brand small"><img class="brand-logo" src="favicon.png" alt=""><span class="brand-name">WELLY<b>FUN</b></span></div>
         <p>© 2026 WellyFun. Оплата и выдача — автоматически.</p>
         <div class="footer-links">
             <button data-page="wiki">Wiki</button>
@@ -517,19 +572,24 @@
     </div>
 </footer>
 
+<nav class="bottom-nav" aria-label="Мобильная навигация">
+    <button class="bn-link active" data-page="shop"><svg class="ic"><use href="#i-home"/></svg>Магазин</button>
+    <button class="bn-link" data-page="wiki"><svg class="ic"><use href="#i-book"/></svg>Wiki</button>
+    <button class="bn-link" data-page="events"><svg class="ic"><use href="#i-bolt"/></svg>Ивенты</button>
+    <button class="bn-link" data-page="cases"><svg class="ic"><use href="#i-gift"/></svg>Кейсы</button>
+    <button class="bn-link" data-page="help"><svg class="ic"><use href="#i-help"/></svg>Помощь</button>
+</nav>
+
 <div class="modal" id="modal" aria-hidden="true">
     <div class="modal-backdrop" data-close></div>
     <div class="modal-card checkout" role="dialog" aria-modal="true">
         <button class="modal-close" data-close aria-label="Закрыть">×</button>
 
         <div class="checkout-side">
-            <div class="modal-eyebrow">ОФОРМЛЕНИЕ</div>
+            <div class="co-art"><img id="co-art" src="crown.webp" alt=""></div>
             <div class="co-rank">
-                <div class="co-badge" id="co-badge">VI</div>
-                <div>
-                    <h3 id="co-name">Анарх</h3>
-                    <span class="co-mode" id="co-mode">Анархия</span>
-                </div>
+                <h3 id="co-name">Анарх</h3>
+                <span class="co-mode" id="co-mode">Анархия</span>
             </div>
             <ul class="co-perks" id="co-perks"></ul>
             <div class="co-total">
@@ -540,14 +600,19 @@
         </div>
 
         <form class="checkout-form" id="checkout-form" novalidate>
+            <h3 class="co-title">Оформление покупки</h3>
+            <p class="co-sub">Введите данные для покупки доната</p>
+
             <div class="field">
                 <label for="nick">Ник на сервере <em>*</em></label>
+                <svg class="f-ico"><use href="#i-user"/></svg>
                 <input id="nick" name="nick" type="text" autocomplete="username" maxlength="16" placeholder="Например: abibaokak">
                 <span class="field-error" id="nick-error"></span>
             </div>
 
             <div class="field">
                 <label for="email">Email для чека <em>*</em></label>
+                <svg class="f-ico"><use href="#i-mail"/></svg>
                 <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
                 <span class="field-error" id="email-error"></span>
             </div>
@@ -555,6 +620,7 @@
             <div class="field-row">
                 <div class="field">
                     <label for="method">Способ оплаты</label>
+                    <svg class="f-ico"><use href="#i-card"/></svg>
                     <select id="method" name="method">
                         <option value="sbp">СБП</option>
                         <option value="card">Банковская карта РФ</option>
@@ -563,6 +629,7 @@
                 </div>
                 <div class="field">
                     <label for="promo">Промокод</label>
+                    <svg class="f-ico"><use href="#i-ticket"/></svg>
                     <input id="promo" name="promo" type="text" maxlength="24" placeholder="Необязательно">
                 </div>
             </div>
@@ -574,7 +641,7 @@
 
             <div class="form-error" id="form-error"></div>
 
-            <button class="btn btn-primary checkout-submit" type="submit">Перейти к оплате</button>
+            <button class="btn btn-primary checkout-submit" type="submit">Оплатить</button>
             <p class="checkout-hint">После оплаты привилегия выдаётся автоматически на указанный ник. Оплата проходит на защищённой странице платёжного сервиса.</p>
         </form>
 
@@ -597,4 +664,3 @@
 <script src="app.js"></script>
 </body>
 </html>
-
