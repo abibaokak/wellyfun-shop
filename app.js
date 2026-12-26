@@ -155,12 +155,21 @@ const SMP_RANKS = [
 ];
 
 const ANARCHY_IMAGES = {
-    beglets: "beglets.png",
-    maroder: "maroder.png",
-    golovorez: "golovorez.png",
-    palach: "palach.png",
-    vladyka: "vladyka.png",
-    anarh: "anarh.png"
+    beglets: "beglets.webp",
+    maroder: "maroder.webp",
+    golovorez: "golovorez.webp",
+    palach: "palach.webp",
+    vladyka: "vladyka.webp",
+    anarh: "anarh.webp"
+};
+
+const SMP_IMAGES = {
+    playerplus: "rank-smp-playerplus.jpg",
+    scout: "rank-smp-scout.jpg",
+    grief: "rank-smp-grief.jpg",
+    overlord: "rank-smp-overlord.jpg",
+    welly: "rank-smp-welly.jpg",
+    imperator: "rank-smp-imperator.jpg"
 };
 
 const ANARCHY_PRODUCTS = [
@@ -168,6 +177,7 @@ const ANARCHY_PRODUCTS = [
         id: "donate_case",
         name: "Донат-кейс",
         icon: "◆",
+        art: "case_donate.webp",
         price: 119,
         accent: "#ffd166",
         accent2: "#ff8c42",
@@ -178,6 +188,7 @@ const ANARCHY_PRODUCTS = [
         id: "donate_tokens",
         name: "Донат с жетонами",
         icon: "✦",
+        art: "case_tokens.webp",
         price: 89,
         accent: "#6ce7ff",
         accent2: "#2f8cff",
@@ -188,6 +199,7 @@ const ANARCHY_PRODUCTS = [
         id: "donate_resources",
         name: "Донат с ресурсами",
         icon: "▣",
+        art: "case_resources.webp",
         price: 59,
         accent: "#7dffb0",
         accent2: "#2e7d32",
@@ -277,6 +289,8 @@ function openCheckout(order) {
     setText("co-mode", order.category);
     setText("co-price", order.priceLabel);
     setText("co-duration", order.subtitle);
+    const coArt = document.getElementById("co-art");
+    if (coArt) coArt.src = order.art || "crown.webp";
     document.getElementById("co-perks").innerHTML =
         order.perks.slice(0, 4).map(perk => `<li>${perk}</li>`).join("");
 
@@ -309,7 +323,8 @@ function openModal(mode, id, duration) {
         perks: rank.perks,
         successLabel: `${rank.name} · ${modeLabel} · ${durationShort(selected)}`,
         accent: rank.accent,
-        accent2: rank.accent2
+        accent2: rank.accent2,
+        art: (mode === "anarchy" ? ANARCHY_IMAGES[id] : SMP_IMAGES[id]) || "crown.webp"
     });
 }
 
@@ -327,7 +342,8 @@ function openProduct(productId) {
         perks: product.perks,
         successLabel: `${product.name} · Анархия`,
         accent: product.accent,
-        accent2: product.accent2
+        accent2: product.accent2,
+        art: product.art || "case_donate.webp"
     });
 }
 
@@ -348,7 +364,8 @@ function openTokens(amount) {
         ],
         successLabel: `${formatNumber(safe)} жетонов · Анархия`,
         accent: "#6ce7ff",
-        accent2: "#2f8cff"
+        accent2: "#2f8cff",
+        art: "tokens.webp"
     });
 }
 
@@ -375,12 +392,10 @@ function durationButtons(rank) {
 
 function rankCard(rank, mode) {
     const active = state.durations[rank.id] || "30";
-    const image = mode === "anarchy" ? ANARCHY_IMAGES[rank.id] : null;
-    const art = mode === "anarchy"
-        ? (image
-            ? `<div class="rank-art"><img src="${image}" alt="${rank.name} — Анархия"></div>`
-            : `<div class="rank-art placeholder"><strong>${rank.name}</strong><span>ANARCHY</span></div>`)
-        : "";
+    const image = mode === "anarchy" ? ANARCHY_IMAGES[rank.id] : SMP_IMAGES[rank.id];
+    const art = image
+        ? `<div class="rank-art ${mode === "smp" ? "smp" : ""}"><img src="${image}" alt="${rank.name} — ${mode === "anarchy" ? "Анархия" : "SMP"}"></div>`
+        : `<div class="rank-art placeholder"><strong>${rank.name}</strong><span>${mode === "anarchy" ? "ANARCHY" : "SMP"}</span></div>`;
     return `
         <article class="rank-card ${rank.featured ? "featured" : ""}"
                  data-rank-card="${rank.id}" data-mode="${mode}"
@@ -422,10 +437,13 @@ function render() {
 }
 
 function productCard(product) {
+    const art = product.art
+        ? `<div class="product-art"><img src="${product.art}" alt="${product.name}"></div>`
+        : `<div class="product-art"><span style="font-size:56px">${product.icon}</span></div>`;
     return `
         <article class="product-card"
                  style="--accent:${product.accent}; --accent-2:${product.accent2}">
-            <div class="product-icon">${product.icon}</div>
+            ${art}
             <h4>${product.name}</h4>
             <p>${product.desc}</p>
             <div class="product-bottom">
@@ -453,7 +471,7 @@ function updateTokens(value) {
     if (range) {
         range.value = safe;
         const percent = ((safe - 1) / 999999) * 100;
-        range.style.background = `linear-gradient(90deg, var(--orange) 0%, var(--orange) ${percent}%, rgba(255,255,255,0.12) ${percent}%)`;
+        range.style.background = `linear-gradient(90deg, var(--orange) 0%, var(--orange) ${percent}%, #eceef5 ${percent}%)`;
     }
     if (price) price.textContent = formatPrice(tokenPrice(safe));
 }
@@ -485,7 +503,7 @@ function setPage(page) {
     document.querySelectorAll(".page").forEach(section => {
         section.classList.toggle("active", section.id === "page-" + page);
     });
-    document.querySelectorAll(".nav-link").forEach(link => {
+    document.querySelectorAll(".nav-link, .bn-link").forEach(link => {
         link.classList.toggle("active", link.dataset.page === page);
     });
     document.getElementById("nav").classList.remove("open");
